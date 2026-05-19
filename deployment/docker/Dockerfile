@@ -11,7 +11,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy source code and other necessary files
 COPY ./scripts /app/scripts
 COPY ./config /app/config
-COPY ./reports /app/reports
 
 # Make scripts executable
 RUN chmod +x /app/scripts/*
