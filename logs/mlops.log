@@ -2773,3 +2773,72 @@ ImportError: cannot import name 'MultipartSegment' from 'multipart' (C:\Users\32
 2026-05-20 00:33:49,556 - src.models.trainer - INFO - Model loaded from: models/artifacts/housing_model.pkl
 2026-05-20 00:33:49,556 - src.models.inference - INFO - Model loaded from models/artifacts/housing_model.pkl
 2026-05-20 00:33:49,556 - src.api.predict - WARNING - Falling back to local model artifact.
+2026-05-20 01:12:58,823 - __main__ - INFO - ================================================================================
+2026-05-20 01:12:58,823 - __main__ - INFO - STARTING COMPLETE MLOPS PIPELINE
+2026-05-20 01:12:58,823 - __main__ - INFO - ================================================================================
+2026-05-20 01:12:58,824 - __main__ - INFO - Running: Generate sample housing dataset
+2026-05-20 01:12:58,824 - __main__ - INFO - Command: python -m scripts.generate_sample_data
+2026-05-20 01:13:00,402 - __main__ - INFO - Generated 1000 samples. Price range: $0.50k - $5.00k
+2026-05-20 01:13:00,440 - __main__ - INFO - Saved to data/raw/housing.csv
+2026-05-20 01:13:00,560 - __main__ - INFO - Successfully completed: Generate sample housing dataset
+2026-05-20 01:13:00,594 - __main__ - INFO - Running: Process and validate data pipeline
+2026-05-20 01:13:00,594 - __main__ - INFO - Command: python -m scripts.process_data
+2026-05-20 01:13:03,757 - src.data.loader - INFO - Loaded housing data from data/raw/housing.csv. Shape: (1000, 9)
+2026-05-20 01:13:03,772 - src.data.loader - INFO - Data Quality Report: {'total_rows': 1000, 'total_columns': 9, 'missing_values': {'MedInc': 0, 'HouseAge': 0, 'AveRooms': 0, 'AveBedrms': 0, 'Population': 0, 'AveOccup': 0, 'Latitude': 0, 'Longitude': 0, 'Price': 0}, 'duplicate_rows': 0}
+2026-05-20 01:13:03,780 - src.data.validator - INFO - Validation: PASSED
+2026-05-20 01:13:03,807 - src.data.preprocessor - INFO - Removed outliers. Shape: (722, 9)
+2026-05-20 01:13:03,843 - src.data.preprocessor - INFO - Preprocessing complete: (722, 9)
+2026-05-20 01:13:03,879 - src.data.loader - INFO - Saved processed data to data/processed/train.csv
+2026-05-20 01:13:03,887 - src.data.loader - INFO - Saved processed data to data/processed/test.csv
+2026-05-20 01:13:03,892 - __main__ - INFO - Pipeline complete: train (577, 8), test (145, 8)
+2026-05-20 01:13:03,892 - __main__ - INFO - Data processing successful!
+2026-05-20 01:13:04,176 - __main__ - INFO - Successfully completed: Process and validate data pipeline
+2026-05-20 01:13:04,177 - __main__ - INFO - Running: Train housing prices prediction model
+2026-05-20 01:13:04,178 - __main__ - INFO - Command: python -m scripts.train_model
+2026-05-20 01:13:14,664 - src.data.loader - INFO - Loaded housing data from data/processed/train.csv. Shape: (577, 9)
+2026-05-20 01:13:17,101 - src.models.trainer - INFO - Training random_forest on (577, 8)
+2026-05-20 01:13:17,418 - src.models.trainer - INFO - Training R²: 0.9812
+2026-05-20 01:13:17,552 - src.models.trainer - INFO - Model saved to: models/artifacts/housing_model.pkl
+2026-05-20 01:13:49,075 - __main__ - INFO - Model saved to models/artifacts/housing_model.pkl
+2026-05-20 01:13:49,076 - __main__ - INFO - Model training successful!
+2026-05-20 01:13:49,767 - __main__ - INFO - Successfully completed: Train housing prices prediction model
+2026-05-20 01:13:49,769 - __main__ - INFO - Running: Evaluate trained model on test data
+2026-05-20 01:13:49,769 - __main__ - INFO - Command: python -m scripts.evaluate_model
+2026-05-20 01:13:58,864 - src.data.loader - INFO - Loaded housing data from data/processed/test.csv. Shape: (145, 9)
+2026-05-20 01:14:01,013 - src.models.trainer - INFO - Model loaded from: models/artifacts/housing_model.pkl
+2026-05-20 01:14:01,013 - src.models.trainer - INFO - Evaluating on (145, 8)
+2026-05-20 01:14:01,078 - src.models.trainer - INFO - Test R²: 0.9083
+2026-05-20 01:14:01,119 - __main__ - INFO - Evaluation metrics: {'mse': 0.1126, 'rmse': 0.3356, 'mae': 0.2428, 'r2_score': 0.9083}
+2026-05-20 01:14:01,120 - __main__ - INFO - Model evaluation successful!
+2026-05-20 01:14:01,791 - __main__ - INFO - Successfully completed: Evaluate trained model on test data
+2026-05-20 01:14:01,793 - __main__ - INFO - Running: Test API server startup
+2026-05-20 01:14:01,793 - __main__ - INFO - Command: timeout 10 python -m scripts.serve_api || echo 'API startup test completed'
+2026-05-20 01:14:01,929 - __main__ - INFO - Successfully completed: Test API server startup
+2026-05-20 01:14:01,931 - __main__ - INFO - ================================================================================
+2026-05-20 01:14:01,933 - __main__ - INFO - Ready for production deployment
+2026-05-20 01:14:01,933 - __main__ - INFO - ================================================================================
+2026-07-12 20:49:29,124 - src.api.predict - ERROR - Failed to load model from MLflow Registry: Yaml file 'C:\Users\32470\Desktop\HP laptop recent\Programming_Projects\GitHub_Repositories\ml_model_serving\mlruns\models\HousingPricePredictor\version-1\meta.yaml' does not exist.
+2026-07-12 20:49:29,125 - src.api.predict - ERROR - Ensure an MLflow tracking server is running and the model is registered.
+2026-07-12 20:49:29,150 - src.models.trainer - INFO - Model loaded from: models/artifacts/housing_model.pkl
+2026-07-12 20:49:29,150 - src.models.inference - INFO - Model loaded from models/artifacts/housing_model.pkl
+2026-07-12 20:49:29,150 - src.api.predict - WARNING - Falling back to local model artifact.
+2026-07-12 20:49:39,319 - src.data.preprocessor - INFO - Removed outliers. Shape: (1, 8)
+2026-07-12 20:49:39,326 - src.data.preprocessor - INFO - Preprocessing complete: (1, 8)
+2026-07-12 20:49:39,347 - src.models.inference - INFO - Predictions: 1 samples
+2026-07-12 20:49:39,347 - src.api.predict - INFO - Prediction: 3.97
+2026-07-12 21:25:23,093 - __main__ - INFO - ================================================================================
+2026-07-12 21:25:23,093 - __main__ - INFO - STARTING COMPLETE MLOPS PIPELINE
+2026-07-12 21:25:23,093 - __main__ - INFO - ================================================================================
+2026-07-12 21:25:23,093 - __main__ - INFO - Running: Generate sample housing dataset
+2026-07-12 21:25:23,093 - __main__ - INFO - Command: python -m scripts.generate_sample_data
+2026-07-12 21:25:23,416 - __main__ - ERROR - Error: Command 'python -m scripts.generate_sample_data' returned non-zero exit status 1.
+2026-07-12 21:25:23,417 - __main__ - ERROR - STDERR: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\32470\Desktop\HP laptop recent\Programming_Projects\GitHub_Repositories\ml_model_serving\scripts\generate_sample_data.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+2026-07-12 21:25:23,418 - __main__ - ERROR - Pipeline failed at step: Generate sample housing dataset
+2026-07-12 21:25:23,419 - __main__ - INFO - ================================================================================
+2026-07-12 21:25:23,423 - __main__ - INFO - ================================================================================

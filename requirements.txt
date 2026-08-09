@@ -24,6 +24,9 @@ psutil==5.9.6
 python-dotenv==1.0.0
 pyyaml==6.0.1
 
+# Hugging Face
+huggingface_hub
+
 # Code Quality & Development (allowing pip to manage versions where possible)
 flake8
 mypy
@@ -34,6 +37,3 @@ pytest-cov
 httpx
 black
 pre-commit==3.5.0 # This one is often good to keep pinned for hook stability
-
-# Data Processing (if specifically needed and causing conflicts)
-# scipy==1.11.4 # Unpinning as it's not strictly core and can cause conflicts
