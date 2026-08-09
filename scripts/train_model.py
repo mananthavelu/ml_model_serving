@@ -12,6 +12,7 @@ logger = get_logger(__name__)
 # Set MLflow tracking directory
 mlflow.set_tracking_uri("file:./mlruns")
 
+# Modify later 
 
 def train_housing_model(
     train_data_path: str,
